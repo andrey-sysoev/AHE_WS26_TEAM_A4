@@ -1,0 +1,44 @@
+#-----------------------------------------------------------
+# Vivado v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Thu Dec 10 11:38:17 2026
+# Process ID         : 8928
+# Current directory  : C:/Users/Public/W2A2_200k_hardware_sources/layers/MVAU_hls_2/project_MVAU_hls_2/sol1/impl/ip
+# Command line       : vivado.exe -notrace -mode batch -source run_ippack.tcl
+# Log file           : C:/Users/Public/W2A2_200k_hardware_sources/layers/MVAU_hls_2/project_MVAU_hls_2/sol1/impl/ip/vivado.log
+# Journal file       : C:/Users/Public/W2A2_200k_hardware_sources/layers/MVAU_hls_2/project_MVAU_hls_2/sol1/impl/ip\vivado.jou
+# Running On         : LAB50-02
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 19045
+# Processor Detail   : Intel(R) Core(TM) i7-6700 CPU @ 3.40GHz
+# CPU Frequency      : 3408 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 17069 MB
+# Swap memory        : 2550 MB
+# Total Virtual      : 19620 MB
+# Available Virtual  : 9409 MB
+#-----------------------------------------------------------
+source run_ippack.tcl -notrace
+INFO: calling package_hls_ip ip_types=vitis sysgen json_file=C:/Users/Public/W2A2_200k_hardware_sources/layers/MVAU_hls_2/project_MVAU_hls_2/sol1/sol1_data.json outdir=C:/Users/Public/W2A2_200k_hardware_sources/layers/MVAU_hls_2/project_MVAU_hls_2/sol1/impl/ip srcdir=C:/Users/Public/W2A2_200k_hardware_sources/layers/MVAU_hls_2/project_MVAU_hls_2/sol1 ippack_options_dict= ippack_options_dict=
+INFO: Copied 1 ipmisc file(s) to C:/Users/Public/W2A2_200k_hardware_sources/layers/MVAU_hls_2/project_MVAU_hls_2/sol1/impl/ip/misc
+INFO: Copied 9 verilog file(s) to C:/Users/Public/W2A2_200k_hardware_sources/layers/MVAU_hls_2/project_MVAU_hls_2/sol1/impl/ip/hdl/verilog
+INFO: Copied 7 vhdl file(s) to C:/Users/Public/W2A2_200k_hardware_sources/layers/MVAU_hls_2/project_MVAU_hls_2/sol1/impl/ip/hdl/vhdl
+ipx::create_core: Time (s): cpu = 00:00:09 ; elapsed = 00:00:08 . Memory (MB): peak = 500.820 ; gain = 205.609
+INFO: Import ports from HDL: C:/Users/Public/W2A2_200k_hardware_sources/layers/MVAU_hls_2/project_MVAU_hls_2/sol1/impl/ip/hdl/vhdl/MVAU_hls_2.vhd (MVAU_hls_2)
+INFO: Add axi4stream interface in0_V
+INFO: Add axi4stream interface in1_V
+INFO: Add axi4stream interface out0_V
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/2025.1/Vivado/data/ip'.
+INFO: Add clock interface ap_clk
+INFO: Add reset interface ap_rst_n
+INFO: Calling post_process_vitis to specialize IP
+INFO: Calling post_process_sysgen to specialize IP
+Generating sysgen info xml from json file
+INFO: Created IP C:/Users/Public/W2A2_200k_hardware_sources/layers/MVAU_hls_2/project_MVAU_hls_2/sol1/impl/ip/component.xml
+INFO: Created IP archive C:/Users/Public/W2A2_200k_hardware_sources/layers/MVAU_hls_2/project_MVAU_hls_2/sol1/impl/ip/xilinx_com_hls_MVAU_hls_2_1_0.zip
+INFO: [Common 17-206] Exiting Vivado at Thu Dec 10 11:38:33 2026...

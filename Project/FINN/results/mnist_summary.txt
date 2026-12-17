@@ -1,0 +1,25 @@
+# set tb "C:/Users/Public/RTL_verification_100/finn_mnist_tb.sv"
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Public/RTL_verification_100/finn_mnist_tb.sv" into library xil_defaultlib
+TEST MODE: SEQUENTIAL
+Images processed: 100
+Input transfers: 39200
+Matching predictions: 100
+Mismatches: 0
+Prediction agreement: 100.00%
+RTL classification accuracy: 99.00%
+Average latency: 16.640 us
+Minimum latency: 16.640 us
+Maximum latency: 16.640 us
+TEST MODE: CONTINUOUS
+Images processed: 100
+Input transfers: 39200
+Matching predictions: 100
+Mismatches: 0
+Prediction agreement: 100.00%
+RTL classification accuracy: 99.00%
+Average latency: 19.353 us
+Minimum latency: 16.640 us
+Maximum latency: 19.380 us
+Output throughput: 148809.52 FPS
+FULL MNIST VERIFICATION PASSED
+$finish called at time : 2349550 ns : File "C:/Users/Public/RTL_verification_100/finn_mnist_tb.sv" Line 321
