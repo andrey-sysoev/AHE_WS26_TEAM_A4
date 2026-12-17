@@ -1,0 +1,29 @@
+{
+    "model": "TFC-W2A2",
+    "target_fps": 200000,
+    "clock_frequency_mhz": 100,
+    "number_of_images": 100,
+    "pixels_per_image": 784,
+    "input_width_bits": 16,
+    "words_per_image": 392,
+    "total_input_words": 39200,
+    "software_correct": 99,
+    "software_accuracy_percent": 99.0,
+    "prediction_distribution": [
+        8,
+        14,
+        8,
+        11,
+        14,
+        6,
+        11,
+        15,
+        2,
+        11
+    ],
+    "pixel_packing_verified": true,
+    "artificial_images_verified": 2,
+    "finn_estimated_fps": 223214.285714,
+    "finn_estimated_latency_us": 16.83,
+    "rtl_mnist_verification": "Pending"
+}

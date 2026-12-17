@@ -1,0 +1,72 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Thu Dec 10 12:35:09 2026
+| Host         : LAB50-02 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file evaluation_reports/hierarchical_utilization.rpt
+| Design       : finn_accelerator_top
+| Device       : xc7a100tcsg324-1
+| Speed File   : -1
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------------------------------------------+-------------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|                         Instance                        |                                           Module                                          | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++---------------------------------------------------------+-------------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| finn_accelerator_top                                    |                                                                                     (top) |       3784 |       3484 |       0 |  300 | 5680 |      3 |      4 |          0 |
+|   (finn_accelerator_top)                                |                                                                                     (top) |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   classification                                        |                                                                    core_LabelSelect_hls_0 |         40 |         40 |       0 |    0 |   59 |      0 |      0 |          0 |
+|     U0                                                  |                                                  core_LabelSelect_hls_0_LabelSelect_hls_0 |         40 |         40 |       0 |    0 |   59 |      0 |      0 |          0 |
+|       LabelSelect_Batch_10u_1u_ap_int_8_1u_ap_uint_8_U0 | core_LabelSelect_hls_0_LabelSelect_hls_0_LabelSelect_Batch_10u_1u_ap_int_8_1u_ap_uint_8_s |         40 |         40 |       0 |    0 |   59 |      0 |      0 |          0 |
+|   compute_0                                             |                                                                           core_MVAU_hls_0 |       2048 |       2048 |       0 |    0 | 3204 |      0 |      0 |          0 |
+|     U0                                                  |                                                                core_MVAU_hls_0_MVAU_hls_0 |       2048 |       2048 |       0 |    0 | 3204 |      0 |      0 |          0 |
+|       Matrix_Vector_Activate_Stream_Batch_U0            |                            core_MVAU_hls_0_MVAU_hls_0_Matrix_Vector_Activate_Stream_Batch |       2048 |       2048 |       0 |    0 | 3204 |      0 |      0 |          0 |
+|         (Matrix_Vector_Activate_Stream_Batch_U0)        |                            core_MVAU_hls_0_MVAU_hls_0_Matrix_Vector_Activate_Stream_Batch |        731 |        731 |       0 |    0 | 2271 |      0 |      0 |          0 |
+|         regslice_both_in0_V_U                           |                                                  core_MVAU_hls_0_MVAU_hls_0_regslice_both |        463 |        463 |       0 |    0 |  453 |      0 |      0 |          0 |
+|         regslice_both_in1_V_U                           |                                              core_MVAU_hls_0_MVAU_hls_0_regslice_both_111 |        240 |        240 |       0 |    0 |  455 |      0 |      0 |          0 |
+|         sparsemux_15_3_224_1_1_U1                       |                                         core_MVAU_hls_0_MVAU_hls_0_sparsemux_15_3_224_1_1 |        449 |        449 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   compute_1                                             |                                                                           core_MVAU_hls_1 |        344 |        344 |       0 |    0 |  478 |      0 |      0 |          0 |
+|     U0                                                  |                                                                core_MVAU_hls_1_MVAU_hls_1 |        344 |        344 |       0 |    0 |  478 |      0 |      0 |          0 |
+|       Matrix_Vector_Activate_Stream_Batch_U0            |                            core_MVAU_hls_1_MVAU_hls_1_Matrix_Vector_Activate_Stream_Batch |        344 |        344 |       0 |    0 |  478 |      0 |      0 |          0 |
+|         (Matrix_Vector_Activate_Stream_Batch_U0)        |                            core_MVAU_hls_1_MVAU_hls_1_Matrix_Vector_Activate_Stream_Batch |        179 |        179 |       0 |    0 |  320 |      0 |      0 |          0 |
+|         regslice_both_in0_V_U                           |                                                  core_MVAU_hls_1_MVAU_hls_1_regslice_both |         66 |         66 |       0 |    0 |   69 |      0 |      0 |          0 |
+|         regslice_both_in1_V_U                           |                                               core_MVAU_hls_1_MVAU_hls_1_regslice_both_15 |         44 |         44 |       0 |    0 |   69 |      0 |      0 |          0 |
+|   compute_2                                             |                                                                           core_MVAU_hls_2 |        352 |        352 |       0 |    0 |  477 |      0 |      0 |          0 |
+|     U0                                                  |                                                                core_MVAU_hls_2_MVAU_hls_2 |        352 |        352 |       0 |    0 |  477 |      0 |      0 |          0 |
+|       Matrix_Vector_Activate_Stream_Batch_U0            |                            core_MVAU_hls_2_MVAU_hls_2_Matrix_Vector_Activate_Stream_Batch |        352 |        352 |       0 |    0 |  477 |      0 |      0 |          0 |
+|         (Matrix_Vector_Activate_Stream_Batch_U0)        |                            core_MVAU_hls_2_MVAU_hls_2_Matrix_Vector_Activate_Stream_Batch |        188 |        188 |       0 |    0 |  320 |      0 |      0 |          0 |
+|         regslice_both_in0_V_U                           |                                                  core_MVAU_hls_2_MVAU_hls_2_regslice_both |         63 |         63 |       0 |    0 |   69 |      0 |      0 |          0 |
+|         regslice_both_in1_V_U                           |                                               core_MVAU_hls_2_MVAU_hls_2_regslice_both_15 |         48 |         48 |       0 |    0 |   69 |      0 |      0 |          0 |
+|   compute_3                                             |                                                                           core_MVAU_hls_3 |        178 |        178 |       0 |    0 |  285 |      0 |      0 |          0 |
+|     U0                                                  |                                                                core_MVAU_hls_3_MVAU_hls_3 |        178 |        178 |       0 |    0 |  285 |      0 |      0 |          0 |
+|       Matrix_Vector_Activate_Stream_Batch_U0            |                            core_MVAU_hls_3_MVAU_hls_3_Matrix_Vector_Activate_Stream_Batch |        178 |        178 |       0 |    0 |  285 |      0 |      0 |          0 |
+|         (Matrix_Vector_Activate_Stream_Batch_U0)        |                            core_MVAU_hls_3_MVAU_hls_3_Matrix_Vector_Activate_Stream_Batch |         85 |         85 |       0 |    0 |  238 |      0 |      0 |          0 |
+|         regslice_both_in1_V_U                           |                                                core_MVAU_hls_3_MVAU_hls_3_regslice_both_1 |         54 |         54 |       0 |    0 |   13 |      0 |      0 |          0 |
+|   packer_0                                              |                                                                        finn_stream_packer |        147 |        147 |       0 |    0 |  257 |      0 |      0 |          0 |
+|   packer_1                                              |                                                        finn_stream_packer__parameterized0 |        107 |        107 |       0 |    0 |   65 |      0 |      0 |          0 |
+|   packer_2                                              |                                                      finn_stream_packer__parameterized0_0 |        104 |        104 |       0 |    0 |   65 |      0 |      0 |          0 |
+|   packer_3                                              |                                                        finn_stream_packer__parameterized1 |         75 |         75 |       0 |    0 |   37 |      0 |      0 |          0 |
+|   thresholding                                          |                                                                        Thresholding_rtl_0 |         32 |         28 |       0 |    4 |   76 |      0 |      0 |          0 |
+|     core                                                |                                                                          thresholding_axi |         32 |         28 |       0 |    4 |   76 |      0 |      0 |          0 |
+|       impl                                              |                                                                              thresholding |         32 |         28 |       0 |    4 |   76 |      0 |      0 |          0 |
+|   weights_0                                             |                                                              MVAU_hls_0_memstream_wrapper |        241 |         17 |       0 |  224 |  471 |      3 |      1 |          0 |
+|     core                                                |                                                                             memstream_axi |        241 |         17 |       0 |  224 |  471 |      3 |      1 |          0 |
+|       genUnpumped.mem                                   |                                                                                 memstream |        241 |         17 |       0 |  224 |  471 |      3 |      1 |          0 |
+|   weights_1                                             |                                                              MVAU_hls_1_memstream_wrapper |         47 |         15 |       0 |   32 |   84 |      0 |      1 |          0 |
+|     core                                                |                                                             memstream_axi__parameterized0 |         47 |         15 |       0 |   32 |   84 |      0 |      1 |          0 |
+|       genUnpumped.mem                                   |                                                                 memstream__parameterized0 |         47 |         15 |       0 |   32 |   84 |      0 |      1 |          0 |
+|   weights_2                                             |                                                              MVAU_hls_2_memstream_wrapper |         47 |         15 |       0 |   32 |   84 |      0 |      1 |          0 |
+|     core                                                |                                                             memstream_axi__parameterized1 |         47 |         15 |       0 |   32 |   84 |      0 |      1 |          0 |
+|       genUnpumped.mem                                   |                                                                 memstream__parameterized1 |         47 |         15 |       0 |   32 |   84 |      0 |      1 |          0 |
++---------------------------------------------------------+-------------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+
+
