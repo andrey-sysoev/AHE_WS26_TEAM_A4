@@ -1,0 +1,702 @@
+#-----------------------------------------------------------
+# Vivado v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Thu Dec 17 09:52:49 2026
+# Process ID         : 41528
+# Current directory  : C:/Users/Public/FINN_Test_20261217_095226
+# Command line       : vivado.exe -mode batch -source .\package\scripts\test_finn.tcl -log portability_test.log -journal portability_test.jou
+# Log file           : C:/Users/Public/FINN_Test_20261217_095226/portability_test.log
+# Journal file       : C:/Users/Public/FINN_Test_20261217_095226\portability_test.jou
+# Running On         : LAB50-02
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 19045
+# Processor Detail   : Intel(R) Core(TM) i7-6700 CPU @ 3.40GHz
+# CPU Frequency      : 3408 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 17069 MB
+# Swap memory        : 2898 MB
+# Total Virtual      : 19968 MB
+# Available Virtual  : 8436 MB
+#-----------------------------------------------------------
+source {.\package\scripts\test_finn.tcl}
+# set pkg [file normalize \
+#     [file join [file dirname [info script]] ..]]
+# create_project FINN_Portability_Test \
+#     [file join [pwd] vivado_project] \
+#     -part xc7a100tcsg324-1
+create_project: Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 495.832 ; gain = 211.441
+# source "$pkg/scripts/import_finn.tcl"
+## set package_root [file normalize \
+##     [file join [file dirname [info script]] ..]]
+## set hw "$package_root/hardware"
+## set layers {
+##     LabelSelect_hls_0
+##     MVAU_hls_0
+##     MVAU_hls_1
+##     MVAU_hls_2
+##     MVAU_hls_3
+## }
+## set repos [get_property ip_repo_paths [current_project]]
+## foreach layer $layers {
+##     set repo "$hw/ip/$layer"
+## 
+##     if {![file exists "$repo/component.xml"]} {
+##         error "Missing IP package: $layer"
+##     }
+## 
+##     lappend repos $repo
+## }
+## set_property ip_repo_paths \
+##     [lsort -unique $repos] [current_project]
+## update_ip_catalog
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Users/Public/FINN_Test_20261217_095226/package/hardware/ip/LabelSelect_hls_0'.
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Users/Public/FINN_Test_20261217_095226/package/hardware/ip/MVAU_hls_0'.
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Users/Public/FINN_Test_20261217_095226/package/hardware/ip/MVAU_hls_1'.
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Users/Public/FINN_Test_20261217_095226/package/hardware/ip/MVAU_hls_2'.
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Users/Public/FINN_Test_20261217_095226/package/hardware/ip/MVAU_hls_3'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/2025.1/Vivado/data/ip'.
+## foreach layer $layers {
+## 
+##     set definitions {}
+## 
+##     foreach ipdef [get_ipdefs -all] {
+## 
+##         if {[string equal -nocase \
+##             [lindex [split $ipdef :] 2] $layer]} {
+## 
+##             lappend definitions $ipdef
+##         }
+##     }
+## 
+##     if {[llength $definitions] != 1} {
+##         error "Expected one IP definition for $layer; found $definitions"
+##     }
+## 
+##     set module "core_$layer"
+## 
+##     if {[llength [get_ips -quiet $module]] != 0} {
+##         error "IP instance already exists: $module"
+##     }
+## 
+##     create_ip \
+##         -vlnv [lindex $definitions 0] \
+##         -module_name $module
+## 
+##     generate_target all [get_ips $module]
+## 
+##     puts "IMPORTED IP: $module"
+## }
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'core_LabelSelect_hls_0'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'core_LabelSelect_hls_0'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'core_LabelSelect_hls_0'...
+INFO: [IP_Flow 19-1686] Generating 'Miscellaneous' target for IP 'core_LabelSelect_hls_0'...
+IMPORTED IP: core_LabelSelect_hls_0
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'core_MVAU_hls_0'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'core_MVAU_hls_0'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'core_MVAU_hls_0'...
+INFO: [IP_Flow 19-1686] Generating 'Miscellaneous' target for IP 'core_MVAU_hls_0'...
+IMPORTED IP: core_MVAU_hls_0
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'core_MVAU_hls_1'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'core_MVAU_hls_1'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'core_MVAU_hls_1'...
+INFO: [IP_Flow 19-1686] Generating 'Miscellaneous' target for IP 'core_MVAU_hls_1'...
+IMPORTED IP: core_MVAU_hls_1
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'core_MVAU_hls_2'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'core_MVAU_hls_2'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'core_MVAU_hls_2'...
+INFO: [IP_Flow 19-1686] Generating 'Miscellaneous' target for IP 'core_MVAU_hls_2'...
+IMPORTED IP: core_MVAU_hls_2
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'core_MVAU_hls_3'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'core_MVAU_hls_3'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'core_MVAU_hls_3'...
+INFO: [IP_Flow 19-1686] Generating 'Miscellaneous' target for IP 'core_MVAU_hls_3'...
+IMPORTED IP: core_MVAU_hls_3
+## set generated [file join \
+##     [get_property DIRECTORY [current_project]] \
+##     finn_generated]
+## file mkdir $generated
+## set fd [open \
+##     "$hw/integration/finn_accelerator_top.sv.in" r]
+## set source_text [read $fd]
+## close $fd
+## set source_text [string map \
+##     [list @FINN_HW_ROOT@ $hw] $source_text]
+## set top_file "$generated/finn_accelerator_top.sv"
+## set fd [open $top_file w]
+## puts -nonewline $fd $source_text
+## close $fd
+## set rtl "$hw/libraries/finn-rtllib"
+## set sources [list \
+##     "$rtl/axi/hdl/axilite.sv" \
+##     "$rtl/memstream/hdl/memstream.sv" \
+##     "$rtl/memstream/hdl/memstream_axi.sv" \
+##     "$rtl/thresholding/hdl/thresholding.sv" \
+##     "$rtl/thresholding/hdl/thresholding_axi.sv" \
+##     "$hw/layers/Thresholding_rtl_0/Thresholding_rtl_0.v" \
+##     "$hw/integration/finn_stream_packer.sv" \
+##     $top_file \
+## ]
+## foreach layer {
+##     MVAU_hls_0
+##     MVAU_hls_1
+##     MVAU_hls_2
+##     MVAU_hls_3
+## } {
+##     lappend sources \
+##         "$hw/windows_rtl/$layer/${layer}_memstream_wrapper.v"
+## }
+## foreach source $sources {
+##     if {![file exists $source]} {
+##         error "Missing RTL source: $source"
+##     }
+## }
+## add_files -norecurse $sources
+## update_compile_order -fileset sources_1
+## puts "================================"
+================================
+## puts "FINN ACCELERATOR IMPORT COMPLETE"
+FINN ACCELERATOR IMPORT COMPLETE
+## puts "Top module: finn_accelerator_top"
+Top module: finn_accelerator_top
+## puts "================================"
+================================
+# set_property top finn_accelerator_top \
+#     [get_filesets sources_1]
+# set verify_root "$pkg/verification"
+# foreach name {
+#     mnist_input.hex
+#     expected_predictions.hex
+#     true_labels.hex
+#     finn_mnist_tb.sv.in
+# } {
+#     if {![file exists "$verify_root/$name"]} {
+#         error "Missing verification file: $name"
+#     }
+# }
+# set fd [open "$verify_root/finn_mnist_tb.sv.in" r]
+# set tb_text [read $fd]
+# close $fd
+# set tb_text [string map \
+#     [list @FINN_VERIFY_ROOT@ $verify_root] \
+#     $tb_text]
+# set generated [file join \
+#     [get_property DIRECTORY [current_project]] \
+#     finn_generated]
+# file mkdir $generated
+# set tb_file "$generated/finn_mnist_tb.sv"
+# set fd [open $tb_file w]
+# puts -nonewline $fd $tb_text
+# close $fd
+# add_files -fileset sim_1 -norecurse $tb_file
+# set_property top finn_mnist_tb [get_filesets sim_1]
+# set_property target_simulator XSim [current_project]
+# set_property xsim.simulate.runtime \
+#     {20 ms} [get_filesets sim_1]
+# update_compile_order -fileset sources_1
+# update_compile_order -fileset sim_1
+# puts "STARTING PORTABLE FINN VERIFICATION"
+STARTING PORTABLE FINN VERIFICATION
+# launch_simulation -simset sim_1 -mode behavioral
+Command: launch_simulation  -simset sim_1 -mode behavioral
+INFO: [Vivado 12-12493] Simulation top is 'finn_mnist_tb'
+INFO: [Vivado 12-5698] Checking validity of IPs in the design for the 'XSim' simulator...
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.sim/sim_1/behav/xsim'
+INFO: [Vivado 12-13660] Precompiled IP simulation library mode is enabled (default). The design IP libraries will be referenced from the compiled library path. Please note that if the precompiled version of the library is not found from the path or the IP is in locked state, then the library source files for these IPs will be compiled locally as part of the compile order.
+INFO: [Vivado 12-4795] Using compiled simulation libraries for IPs
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from 'C:/Xilinx/2025.1/Vivado/tps/boost_1_72_0'
+INFO: [USF-XSim-7] Finding pre-compiled libraries...
+INFO: [USF-XSim-11] File 'C:/Xilinx/2025.1/Vivado/data/xsim/xsim.ini' copied to run dir:'C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-54] Inspecting design source files for 'finn_mnist_tb' in fileset 'sim_1'...
+INFO: [SIM-utils-43] Exported 'C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.sim/sim_1/behav/xsim/MVAU_hls_0_Matrix_Vector_Activate_Stream_Batch_p_ZL7threshs_0_ROM_AUTO_1R.dat'
+INFO: [SIM-utils-43] Exported 'C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.sim/sim_1/behav/xsim/MVAU_hls_0_Matrix_Vector_Activate_Stream_Batch_p_ZL7threshs_1_ROM_AUTO_1R.dat'
+INFO: [SIM-utils-43] Exported 'C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.sim/sim_1/behav/xsim/MVAU_hls_1_Matrix_Vector_Activate_Stream_Batch_p_ZL7threshs_0_ROM_AUTO_1R.dat'
+INFO: [SIM-utils-43] Exported 'C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.sim/sim_1/behav/xsim/MVAU_hls_1_Matrix_Vector_Activate_Stream_Batch_p_ZL7threshs_1_ROM_AUTO_1R.dat'
+INFO: [SIM-utils-43] Exported 'C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.sim/sim_1/behav/xsim/MVAU_hls_2_Matrix_Vector_Activate_Stream_Batch_p_ZL7threshs_0_ROM_AUTO_1R.dat'
+INFO: [SIM-utils-43] Exported 'C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.sim/sim_1/behav/xsim/MVAU_hls_2_Matrix_Vector_Activate_Stream_Batch_p_ZL7threshs_1_ROM_AUTO_1R.dat'
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [SIM-utils-40] Using sources from the project IP version (pre-compiled version failed or does not exist) - xil_defaultlib
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.sim/sim_1/behav/xsim'
+"xvlog --incr --relax -L uvm -prj finn_mnist_tb_vlog.prj"
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/LabelSelect_hls_0_LabelSelect_Batch_10u_1u_ap_int_8_1u_ap_uint_8_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module LabelSelect_hls_0_LabelSelect_Batch_10u_1u_ap_int_8_1u_ap_uint_8_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/LabelSelect_hls_0_regslice_both.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module LabelSelect_hls_0_regslice_both
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/LabelSelect_hls_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module LabelSelect_hls_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.gen/sources_1/ip/core_LabelSelect_hls_0/sim/core_LabelSelect_hls_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module core_LabelSelect_hls_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_3_Matrix_Vector_Activate_Stream_Batch.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_3_Matrix_Vector_Activate_Stream_Batch
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_3_mul_2s_2s_4_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_3_mul_2s_2s_4_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_3_regslice_both.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_3_regslice_both
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_3_sparsemux_65_5_4_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_3_sparsemux_65_5_4_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_3.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_3
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.gen/sources_1/ip/core_MVAU_hls_3/sim/core_MVAU_hls_3.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module core_MVAU_hls_3
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_2_Matrix_Vector_Activate_Stream_Batch.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_2_Matrix_Vector_Activate_Stream_Batch
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_2_Matrix_Vector_Activate_Stream_Batch_p_ZL7threshs_0_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_2_Matrix_Vector_Activate_Stream_Batch_p_ZL7threshs_0_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_2_Matrix_Vector_Activate_Stream_Batch_p_ZL7threshs_1_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_2_Matrix_Vector_Activate_Stream_Batch_p_ZL7threshs_1_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_2_mul_2s_2s_4_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_2_mul_2s_2s_4_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_2_regslice_both.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_2_regslice_both
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_2_sparsemux_9_2_32_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_2_sparsemux_9_2_32_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_2
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.gen/sources_1/ip/core_MVAU_hls_2/sim/core_MVAU_hls_2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module core_MVAU_hls_2
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_1_Matrix_Vector_Activate_Stream_Batch.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_1_Matrix_Vector_Activate_Stream_Batch
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_1_Matrix_Vector_Activate_Stream_Batch_p_ZL7threshs_0_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_1_Matrix_Vector_Activate_Stream_Batch_p_ZL7threshs_0_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_1_Matrix_Vector_Activate_Stream_Batch_p_ZL7threshs_1_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_1_Matrix_Vector_Activate_Stream_Batch_p_ZL7threshs_1_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_1_mul_2s_2s_4_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_1_mul_2s_2s_4_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_1_regslice_both.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_1_regslice_both
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_1_sparsemux_9_2_32_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_1_sparsemux_9_2_32_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.gen/sources_1/ip/core_MVAU_hls_1/sim/core_MVAU_hls_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module core_MVAU_hls_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_0_Matrix_Vector_Activate_Stream_Batch.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_0_Matrix_Vector_Activate_Stream_Batch
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_0_Matrix_Vector_Activate_Stream_Batch_p_ZL7threshs_0_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_0_Matrix_Vector_Activate_Stream_Batch_p_ZL7threshs_0_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_0_Matrix_Vector_Activate_Stream_Batch_p_ZL7threshs_1_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_0_Matrix_Vector_Activate_Stream_Batch_p_ZL7threshs_1_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_0_mul_2s_2s_4_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_0_mul_2s_2s_4_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_0_regslice_both.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_0_regslice_both
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_0_sparsemux_15_3_224_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_0_sparsemux_15_3_224_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.ip_user_files/ipstatic/hdl/verilog/MVAU_hls_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.gen/sources_1/ip/core_MVAU_hls_0/sim/core_MVAU_hls_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module core_MVAU_hls_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/windows_rtl/MVAU_hls_0/MVAU_hls_0_memstream_wrapper.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_0_memstream_wrapper
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/windows_rtl/MVAU_hls_1/MVAU_hls_1_memstream_wrapper.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_1_memstream_wrapper
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/windows_rtl/MVAU_hls_2/MVAU_hls_2_memstream_wrapper.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_2_memstream_wrapper
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/windows_rtl/MVAU_hls_3/MVAU_hls_3_memstream_wrapper.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MVAU_hls_3_memstream_wrapper
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/layers/Thresholding_rtl_0/Thresholding_rtl_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Thresholding_rtl_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/axi/hdl/axilite.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module axilite
+WARNING: [VRFC 10-3380] identifier 'snk_re' is used before its declaration [C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/axi/hdl/axilite.sv:112]
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/finn_generated/finn_accelerator_top.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module finn_accelerator_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/integration/finn_stream_packer.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module finn_stream_packer
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/memstream/hdl/memstream.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module memstream
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/memstream/hdl/memstream_axi.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module memstream_axi
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/thresholding/hdl/thresholding.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module thresholding
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/thresholding/hdl/thresholding_axi.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module thresholding_axi
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/finn_generated/finn_mnist_tb.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module finn_mnist_tb
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+run_program: Time (s): cpu = 00:00:00 ; elapsed = 00:00:07 . Memory (MB): peak = 529.699 ; gain = 0.000
+INFO: [USF-XSim-69] 'compile' step finished in '8' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.sim/sim_1/behav/xsim'
+"xelab --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot finn_mnist_tb_behav xil_defaultlib.finn_mnist_tb xil_defaultlib.glbl -log elaborate.log"
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot finn_mnist_tb_behav xil_defaultlib.finn_mnist_tb xil_defaultlib.glbl -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 9 for port 'config_address' [C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/memstream/hdl/memstream_axi.sv:164]
+WARNING: [VRFC 10-3091] actual bit length 224 differs from formal bit length 1 for port 'sidx' [C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/memstream/hdl/memstream_axi.sv:171]
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/finn_generated/finn_accelerator_top.sv" Line 1. Module finn_accelerator_top doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/thresholding/hdl/thresholding_axi.sv" Line 41. Module thresholding_axi(WI=32'b01000,WT=32'b01000,N=32'b010,C=32'b010,PE=32'b010,SIGNED=1'b0,BIAS=-1,THRESHOLDS_PATH="C:/Users/Public/FINN_Test_20261217_095226/package/hardware/layers/Thresholding_rtl_0/Thresholding_rtl_0_",USE_AXILITE=1'b0,DEEP_PIPELINE=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/thresholding/hdl/thresholding.sv" Line 54. Module thresholding(K=32'b01000,N=32'b010,C=32'b010,PE=32'b010,SIGNED=1'b0,BIAS=-1,THRESHOLDS_PATH="C:/Users/Public/FINN_Test_20261217_095226/package/hardware/layers/Thresholding_rtl_0/Thresholding_rtl_0_",USE_CONFIG=1'b0,DEEP_PIPELINE=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/integration/finn_stream_packer.sv" Line 1. Module finn_stream_packer(IN_BITS=4,OUT_BITS=224) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/memstream/hdl/memstream_axi.sv" Line 33. Module memstream_axi(SETS=32'b01,DEPTH=32'b0111000000,WIDTH=32'b011100000,INIT_FILE="C:/Users/Public/FINN_Test_20261217_095226/package/hardware/windows_rtl/MVAU_hls_0/memblock.dat") doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/axi/hdl/axilite.sv" Line 32. Module axilite(ADDR_WIDTH=32'b01110,DATA_WIDTH=32'b0100000,IP_DATA_WIDTH=32'b011100000) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/memstream/hdl/memstream.sv" Line 33. Module memstream(SETS=32'b01,DEPTH=32'b0111000000,WIDTH=32'b011100000,INIT_FILE="C:/Users/Public/FINN_Test_20261217_095226/package/hardware/windows_rtl/MVAU_hls_0/memblock.dat") doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/integration/finn_stream_packer.sv" Line 1. Module finn_stream_packer_default doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/memstream/hdl/memstream_axi.sv" Line 33. Module memstream_axi(SETS=32'b01,DEPTH=32'b0100000000,WIDTH=32'b0100000,INIT_FILE="C:/Users/Public/FINN_Test_20261217_095226/package/hardware/windows_rtl/MVAU_hls_1/memblock.dat") doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/axi/hdl/axilite.sv" Line 32. Module axilite(ADDR_WIDTH=32'b01010,DATA_WIDTH=32'b0100000,IP_DATA_WIDTH=32'b0100000) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/memstream/hdl/memstream.sv" Line 33. Module memstream(SETS=32'b01,DEPTH=32'b0100000000,WIDTH=32'b0100000,INIT_FILE="C:/Users/Public/FINN_Test_20261217_095226/package/hardware/windows_rtl/MVAU_hls_1/memblock.dat") doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/integration/finn_stream_packer.sv" Line 1. Module finn_stream_packer_default doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/memstream/hdl/memstream_axi.sv" Line 33. Module memstream_axi(SETS=32'b01,DEPTH=32'b0100000000,WIDTH=32'b0100000,INIT_FILE="C:/Users/Public/FINN_Test_20261217_095226/package/hardware/windows_rtl/MVAU_hls_2/memblock.dat") doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/axi/hdl/axilite.sv" Line 32. Module axilite(ADDR_WIDTH=32'b01010,DATA_WIDTH=32'b0100000,IP_DATA_WIDTH=32'b0100000) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/memstream/hdl/memstream.sv" Line 33. Module memstream(SETS=32'b01,DEPTH=32'b0100000000,WIDTH=32'b0100000,INIT_FILE="C:/Users/Public/FINN_Test_20261217_095226/package/hardware/windows_rtl/MVAU_hls_2/memblock.dat") doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/integration/finn_stream_packer.sv" Line 1. Module finn_stream_packer(OUT_BITS=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/memstream/hdl/memstream_axi.sv" Line 33. Module memstream_axi(SETS=32'b01,DEPTH=32'b0101000000,WIDTH=32'b01000,INIT_FILE="C:/Users/Public/FINN_Test_20261217_095226/package/hardware/windows_rtl/MVAU_hls_3/memblock.dat") doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/axi/hdl/axilite.sv" Line 32. Module axilite(ADDR_WIDTH=32'b01011,DATA_WIDTH=32'b0100000,IP_DATA_WIDTH=32'b01000) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/memstream/hdl/memstream.sv" Line 33. Module memstream(SETS=32'b01,DEPTH=32'b0101000000,WIDTH=32'b01000,INIT_FILE="C:/Users/Public/FINN_Test_20261217_095226/package/hardware/windows_rtl/MVAU_hls_3/memblock.dat") doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/finn_generated/finn_accelerator_top.sv" Line 1. Module finn_accelerator_top doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/thresholding/hdl/thresholding_axi.sv" Line 41. Module thresholding_axi(WI=32'b01000,WT=32'b01000,N=32'b010,C=32'b010,PE=32'b010,SIGNED=1'b0,BIAS=-1,THRESHOLDS_PATH="C:/Users/Public/FINN_Test_20261217_095226/package/hardware/layers/Thresholding_rtl_0/Thresholding_rtl_0_",USE_AXILITE=1'b0,DEEP_PIPELINE=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/thresholding/hdl/thresholding.sv" Line 54. Module thresholding(K=32'b01000,N=32'b010,C=32'b010,PE=32'b010,SIGNED=1'b0,BIAS=-1,THRESHOLDS_PATH="C:/Users/Public/FINN_Test_20261217_095226/package/hardware/layers/Thresholding_rtl_0/Thresholding_rtl_0_",USE_CONFIG=1'b0,DEEP_PIPELINE=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/integration/finn_stream_packer.sv" Line 1. Module finn_stream_packer(IN_BITS=4,OUT_BITS=224) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/memstream/hdl/memstream_axi.sv" Line 33. Module memstream_axi(SETS=32'b01,DEPTH=32'b0111000000,WIDTH=32'b011100000,INIT_FILE="C:/Users/Public/FINN_Test_20261217_095226/package/hardware/windows_rtl/MVAU_hls_0/memblock.dat") doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/axi/hdl/axilite.sv" Line 32. Module axilite(ADDR_WIDTH=32'b01110,DATA_WIDTH=32'b0100000,IP_DATA_WIDTH=32'b011100000) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/memstream/hdl/memstream.sv" Line 33. Module memstream(SETS=32'b01,DEPTH=32'b0111000000,WIDTH=32'b011100000,INIT_FILE="C:/Users/Public/FINN_Test_20261217_095226/package/hardware/windows_rtl/MVAU_hls_0/memblock.dat") doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/integration/finn_stream_packer.sv" Line 1. Module finn_stream_packer_default doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/memstream/hdl/memstream_axi.sv" Line 33. Module memstream_axi(SETS=32'b01,DEPTH=32'b0100000000,WIDTH=32'b0100000,INIT_FILE="C:/Users/Public/FINN_Test_20261217_095226/package/hardware/windows_rtl/MVAU_hls_1/memblock.dat") doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/axi/hdl/axilite.sv" Line 32. Module axilite(ADDR_WIDTH=32'b01010,DATA_WIDTH=32'b0100000,IP_DATA_WIDTH=32'b0100000) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/memstream/hdl/memstream.sv" Line 33. Module memstream(SETS=32'b01,DEPTH=32'b0100000000,WIDTH=32'b0100000,INIT_FILE="C:/Users/Public/FINN_Test_20261217_095226/package/hardware/windows_rtl/MVAU_hls_1/memblock.dat") doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/integration/finn_stream_packer.sv" Line 1. Module finn_stream_packer_default doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/memstream/hdl/memstream_axi.sv" Line 33. Module memstream_axi(SETS=32'b01,DEPTH=32'b0100000000,WIDTH=32'b0100000,INIT_FILE="C:/Users/Public/FINN_Test_20261217_095226/package/hardware/windows_rtl/MVAU_hls_2/memblock.dat") doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/axi/hdl/axilite.sv" Line 32. Module axilite(ADDR_WIDTH=32'b01010,DATA_WIDTH=32'b0100000,IP_DATA_WIDTH=32'b0100000) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/memstream/hdl/memstream.sv" Line 33. Module memstream(SETS=32'b01,DEPTH=32'b0100000000,WIDTH=32'b0100000,INIT_FILE="C:/Users/Public/FINN_Test_20261217_095226/package/hardware/windows_rtl/MVAU_hls_2/memblock.dat") doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/integration/finn_stream_packer.sv" Line 1. Module finn_stream_packer(OUT_BITS=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/memstream/hdl/memstream_axi.sv" Line 33. Module memstream_axi(SETS=32'b01,DEPTH=32'b0101000000,WIDTH=32'b01000,INIT_FILE="C:/Users/Public/FINN_Test_20261217_095226/package/hardware/windows_rtl/MVAU_hls_3/memblock.dat") doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/axi/hdl/axilite.sv" Line 32. Module axilite(ADDR_WIDTH=32'b01011,DATA_WIDTH=32'b0100000,IP_DATA_WIDTH=32'b01000) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Public/FINN_Test_20261217_095226/package/hardware/libraries/finn-rtllib/memstream/hdl/memstream.sv" Line 33. Module memstream(SETS=32'b01,DEPTH=32'b0101000000,WIDTH=32'b01000,INIT_FILE="C:/Users/Public/FINN_Test_20261217_095226/package/hardware/windows_rtl/MVAU_hls_3/memblock.dat") doesn't have a timescale but at least one module in design has a timescale.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module xil_defaultlib.thresholding(K=32'b01000,N=32'b0...
+Compiling module xil_defaultlib.thresholding_axi(WI=32'b01000,WT...
+Compiling module xil_defaultlib.Thresholding_rtl_0(THRESHOLDS_PA...
+Compiling module xil_defaultlib.finn_stream_packer(IN_BITS=4,OUT...
+Compiling module xil_defaultlib.axilite(ADDR_WIDTH=32'b01110,DAT...
+Compiling module xil_defaultlib.memstream(SETS=32'b01,DEPTH=32'b...
+Compiling module xil_defaultlib.memstream_axi(SETS=32'b01,DEPTH=...
+Compiling module xil_defaultlib.MVAU_hls_0_memstream_wrapper(INI...
+Compiling module xil_defaultlib.MVAU_hls_0_Matrix_Vector_Activat...
+Compiling module xil_defaultlib.MVAU_hls_0_Matrix_Vector_Activat...
+Compiling module xil_defaultlib.MVAU_hls_0_sparsemux_15_3_224_1_...
+Compiling module xil_defaultlib.MVAU_hls_0_mul_2s_2s_4_1_1(NUM_S...
+Compiling module xil_defaultlib.MVAU_hls_0_regslice_both(DataWid...
+Compiling module xil_defaultlib.MVAU_hls_0_regslice_both
+Compiling module xil_defaultlib.MVAU_hls_0_Matrix_Vector_Activat...
+Compiling module xil_defaultlib.MVAU_hls_0
+Compiling module xil_defaultlib.core_MVAU_hls_0
+Compiling module xil_defaultlib.finn_stream_packer_default
+Compiling module xil_defaultlib.axilite(ADDR_WIDTH=32'b01010,DAT...
+Compiling module xil_defaultlib.memstream(SETS=32'b01,DEPTH=32'b...
+Compiling module xil_defaultlib.memstream_axi(SETS=32'b01,DEPTH=...
+Compiling module xil_defaultlib.MVAU_hls_1_memstream_wrapper(INI...
+Compiling module xil_defaultlib.MVAU_hls_1_Matrix_Vector_Activat...
+Compiling module xil_defaultlib.MVAU_hls_1_Matrix_Vector_Activat...
+Compiling module xil_defaultlib.MVAU_hls_1_sparsemux_9_2_32_1_1(...
+Compiling module xil_defaultlib.MVAU_hls_1_mul_2s_2s_4_1_1(NUM_S...
+Compiling module xil_defaultlib.MVAU_hls_1_regslice_both(DataWid...
+Compiling module xil_defaultlib.MVAU_hls_1_regslice_both
+Compiling module xil_defaultlib.MVAU_hls_1_Matrix_Vector_Activat...
+Compiling module xil_defaultlib.MVAU_hls_1
+Compiling module xil_defaultlib.core_MVAU_hls_1
+Compiling module xil_defaultlib.memstream(SETS=32'b01,DEPTH=32'b...
+Compiling module xil_defaultlib.memstream_axi(SETS=32'b01,DEPTH=...
+Compiling module xil_defaultlib.MVAU_hls_2_memstream_wrapper(INI...
+Compiling module xil_defaultlib.MVAU_hls_2_Matrix_Vector_Activat...
+Compiling module xil_defaultlib.MVAU_hls_2_Matrix_Vector_Activat...
+Compiling module xil_defaultlib.MVAU_hls_2_sparsemux_9_2_32_1_1(...
+Compiling module xil_defaultlib.MVAU_hls_2_mul_2s_2s_4_1_1(NUM_S...
+Compiling module xil_defaultlib.MVAU_hls_2_regslice_both(DataWid...
+Compiling module xil_defaultlib.MVAU_hls_2_regslice_both
+Compiling module xil_defaultlib.MVAU_hls_2_Matrix_Vector_Activat...
+Compiling module xil_defaultlib.MVAU_hls_2
+Compiling module xil_defaultlib.core_MVAU_hls_2
+Compiling module xil_defaultlib.finn_stream_packer(OUT_BITS=4)
+Compiling module xil_defaultlib.axilite(ADDR_WIDTH=32'b01011,DAT...
+Compiling module xil_defaultlib.memstream(SETS=32'b01,DEPTH=32'b...
+Compiling module xil_defaultlib.memstream_axi(SETS=32'b01,DEPTH=...
+Compiling module xil_defaultlib.MVAU_hls_3_memstream_wrapper(INI...
+Compiling module xil_defaultlib.MVAU_hls_3_sparsemux_65_5_4_1_1(...
+Compiling module xil_defaultlib.MVAU_hls_3_mul_2s_2s_4_1_1(NUM_S...
+Compiling module xil_defaultlib.MVAU_hls_3_regslice_both
+Compiling module xil_defaultlib.MVAU_hls_3_Matrix_Vector_Activat...
+Compiling module xil_defaultlib.MVAU_hls_3
+Compiling module xil_defaultlib.core_MVAU_hls_3
+Compiling module xil_defaultlib.LabelSelect_hls_0_regslice_both
+Compiling module xil_defaultlib.LabelSelect_hls_0_LabelSelect_Ba...
+Compiling module xil_defaultlib.LabelSelect_hls_0
+Compiling module xil_defaultlib.core_LabelSelect_hls_0
+Compiling module xil_defaultlib.finn_accelerator_top
+Compiling module xil_defaultlib.finn_mnist_tb
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot finn_mnist_tb_behav
+run_program: Time (s): cpu = 00:00:00 ; elapsed = 00:00:12 . Memory (MB): peak = 529.699 ; gain = 0.000
+INFO: [USF-XSim-69] 'elaborate' step finished in '12' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'C:/Users/Public/FINN_Test_20261217_095226/vivado_project/FINN_Portability_Test.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "finn_mnist_tb_behav -key {Behavioral:sim_1:Functional:finn_mnist_tb} -tclbatch {finn_mnist_tb.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source finn_mnist_tb.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+WARNING: [Wavedata 42-489] Can't add object "/finn_mnist_tb/images" to the wave window because it has 627200 bits, which exceeds the display limit of 65536 bits.  To change the display limit, use the command "set_property display_limit <new limit> [current_wave_config]".
+## run 20 ms
+RESULT_HEADER,Mode,Image_ID,Label,Expected,RTL,Latency_cycles,Post_input_cycles
+STARTING SEQUENTIAL TEST
+RESULT,SEQUENTIAL,0,7,7,7,1664,1267
+RESULT,SEQUENTIAL,1,2,2,2,1664,1267
+RESULT,SEQUENTIAL,2,1,1,1,1664,1267
+RESULT,SEQUENTIAL,3,0,0,0,1664,1267
+RESULT,SEQUENTIAL,4,4,4,4,1664,1267
+RESULT,SEQUENTIAL,5,1,1,1,1664,1267
+RESULT,SEQUENTIAL,6,4,4,4,1664,1267
+RESULT,SEQUENTIAL,7,9,9,9,1664,1267
+RESULT,SEQUENTIAL,8,5,6,6,1664,1267
+RESULT,SEQUENTIAL,9,9,9,9,1664,1267
+RESULT,SEQUENTIAL,10,0,0,0,1664,1267
+RESULT,SEQUENTIAL,11,6,6,6,1664,1267
+RESULT,SEQUENTIAL,12,9,9,9,1664,1267
+RESULT,SEQUENTIAL,13,0,0,0,1664,1267
+RESULT,SEQUENTIAL,14,1,1,1,1664,1267
+RESULT,SEQUENTIAL,15,5,5,5,1664,1267
+RESULT,SEQUENTIAL,16,9,9,9,1664,1267
+RESULT,SEQUENTIAL,17,7,7,7,1664,1267
+RESULT,SEQUENTIAL,18,3,3,3,1664,1267
+RESULT,SEQUENTIAL,19,4,4,4,1664,1267
+RESULT,SEQUENTIAL,20,9,9,9,1664,1267
+RESULT,SEQUENTIAL,21,6,6,6,1664,1267
+RESULT,SEQUENTIAL,22,6,6,6,1664,1267
+RESULT,SEQUENTIAL,23,5,5,5,1664,1267
+RESULT,SEQUENTIAL,24,4,4,4,1664,1267
+RESULT,SEQUENTIAL,25,0,0,0,1664,1267
+RESULT,SEQUENTIAL,26,7,7,7,1664,1267
+RESULT,SEQUENTIAL,27,4,4,4,1664,1267
+RESULT,SEQUENTIAL,28,0,0,0,1664,1267
+RESULT,SEQUENTIAL,29,1,1,1,1664,1267
+RESULT,SEQUENTIAL,30,3,3,3,1664,1267
+RESULT,SEQUENTIAL,31,1,1,1,1664,1267
+RESULT,SEQUENTIAL,32,3,3,3,1664,1267
+RESULT,SEQUENTIAL,33,4,4,4,1664,1267
+RESULT,SEQUENTIAL,34,7,7,7,1664,1267
+RESULT,SEQUENTIAL,35,2,2,2,1664,1267
+RESULT,SEQUENTIAL,36,7,7,7,1664,1267
+RESULT,SEQUENTIAL,37,1,1,1,1664,1267
+RESULT,SEQUENTIAL,38,2,2,2,1664,1267
+RESULT,SEQUENTIAL,39,1,1,1,1664,1267
+RESULT,SEQUENTIAL,40,1,1,1,1664,1267
+RESULT,SEQUENTIAL,41,7,7,7,1664,1267
+RESULT,SEQUENTIAL,42,4,4,4,1664,1267
+RESULT,SEQUENTIAL,43,2,2,2,1664,1267
+RESULT,SEQUENTIAL,44,3,3,3,1664,1267
+RESULT,SEQUENTIAL,45,5,5,5,1664,1267
+RESULT,SEQUENTIAL,46,1,1,1,1664,1267
+RESULT,SEQUENTIAL,47,2,2,2,1664,1267
+RESULT,SEQUENTIAL,48,4,4,4,1664,1267
+RESULT,SEQUENTIAL,49,4,4,4,1664,1267
+RESULT,SEQUENTIAL,50,6,6,6,1664,1267
+RESULT,SEQUENTIAL,51,3,3,3,1664,1267
+RESULT,SEQUENTIAL,52,5,5,5,1664,1267
+RESULT,SEQUENTIAL,53,5,5,5,1664,1267
+RESULT,SEQUENTIAL,54,6,6,6,1664,1267
+RESULT,SEQUENTIAL,55,0,0,0,1664,1267
+RESULT,SEQUENTIAL,56,4,4,4,1664,1267
+RESULT,SEQUENTIAL,57,1,1,1,1664,1267
+RESULT,SEQUENTIAL,58,9,9,9,1664,1267
+RESULT,SEQUENTIAL,59,5,5,5,1664,1267
+RESULT,SEQUENTIAL,60,7,7,7,1664,1267
+RESULT,SEQUENTIAL,61,8,8,8,1664,1267
+RESULT,SEQUENTIAL,62,9,9,9,1664,1267
+RESULT,SEQUENTIAL,63,3,3,3,1664,1267
+RESULT,SEQUENTIAL,64,7,7,7,1664,1267
+RESULT,SEQUENTIAL,65,4,4,4,1664,1267
+RESULT,SEQUENTIAL,66,6,6,6,1664,1267
+RESULT,SEQUENTIAL,67,4,4,4,1664,1267
+RESULT,SEQUENTIAL,68,3,3,3,1664,1267
+RESULT,SEQUENTIAL,69,0,0,0,1664,1267
+RESULT,SEQUENTIAL,70,7,7,7,1664,1267
+RESULT,SEQUENTIAL,71,0,0,0,1664,1267
+RESULT,SEQUENTIAL,72,2,2,2,1664,1267
+RESULT,SEQUENTIAL,73,9,9,9,1664,1267
+RESULT,SEQUENTIAL,74,1,1,1,1664,1267
+RESULT,SEQUENTIAL,75,7,7,7,1664,1267
+RESULT,SEQUENTIAL,76,3,3,3,1664,1267
+RESULT,SEQUENTIAL,77,2,2,2,1664,1267
+RESULT,SEQUENTIAL,78,9,9,9,1664,1267
+RESULT,SEQUENTIAL,79,7,7,7,1664,1267
+RESULT,SEQUENTIAL,80,7,7,7,1664,1267
+RESULT,SEQUENTIAL,81,6,6,6,1664,1267
+RESULT,SEQUENTIAL,82,2,2,2,1664,1267
+RESULT,SEQUENTIAL,83,7,7,7,1664,1267
+RESULT,SEQUENTIAL,84,8,8,8,1664,1267
+RESULT,SEQUENTIAL,85,4,4,4,1664,1267
+RESULT,SEQUENTIAL,86,7,7,7,1664,1267
+RESULT,SEQUENTIAL,87,3,3,3,1664,1267
+RESULT,SEQUENTIAL,88,6,6,6,1664,1267
+RESULT,SEQUENTIAL,89,1,1,1,1664,1267
+RESULT,SEQUENTIAL,90,3,3,3,1664,1267
+RESULT,SEQUENTIAL,91,6,6,6,1664,1267
+RESULT,SEQUENTIAL,92,9,9,9,1664,1267
+RESULT,SEQUENTIAL,93,3,3,3,1664,1267
+RESULT,SEQUENTIAL,94,1,1,1,1664,1267
+RESULT,SEQUENTIAL,95,4,4,4,1664,1267
+RESULT,SEQUENTIAL,96,1,1,1,1664,1267
+RESULT,SEQUENTIAL,97,7,7,7,1664,1267
+RESULT,SEQUENTIAL,98,6,6,6,1664,1267
+RESULT,SEQUENTIAL,99,9,9,9,1664,1267
+-------------------------------
+TEST MODE: SEQUENTIAL
+Images processed: 100
+Input transfers: 39200
+Matching predictions: 100
+Mismatches: 0
+Prediction agreement: 100.00%
+RTL classification accuracy: 99.00%
+Average latency: 16.640 us
+Minimum latency: 16.640 us
+Maximum latency: 16.640 us
+-------------------------------
+STARTING CONTINUOUS TEST
+RESULT,CONTINUOUS,0,7,7,7,1664,1267
+RESULT,CONTINUOUS,1,2,2,2,1938,1267
+RESULT,CONTINUOUS,2,1,1,1,1938,1267
+RESULT,CONTINUOUS,3,0,0,0,1938,1267
+RESULT,CONTINUOUS,4,4,4,4,1938,1267
+RESULT,CONTINUOUS,5,1,1,1,1938,1267
+RESULT,CONTINUOUS,6,4,4,4,1938,1267
+RESULT,CONTINUOUS,7,9,9,9,1938,1267
+RESULT,CONTINUOUS,8,5,6,6,1938,1267
+RESULT,CONTINUOUS,9,9,9,9,1938,1267
+RESULT,CONTINUOUS,10,0,0,0,1938,1267
+RESULT,CONTINUOUS,11,6,6,6,1938,1267
+RESULT,CONTINUOUS,12,9,9,9,1938,1267
+RESULT,CONTINUOUS,13,0,0,0,1938,1267
+RESULT,CONTINUOUS,14,1,1,1,1938,1267
+RESULT,CONTINUOUS,15,5,5,5,1938,1267
+RESULT,CONTINUOUS,16,9,9,9,1938,1267
+RESULT,CONTINUOUS,17,7,7,7,1938,1267
+RESULT,CONTINUOUS,18,3,3,3,1938,1267
+RESULT,CONTINUOUS,19,4,4,4,1938,1267
+RESULT,CONTINUOUS,20,9,9,9,1938,1267
+RESULT,CONTINUOUS,21,6,6,6,1938,1267
+RESULT,CONTINUOUS,22,6,6,6,1938,1267
+RESULT,CONTINUOUS,23,5,5,5,1938,1267
+RESULT,CONTINUOUS,24,4,4,4,1938,1267
+RESULT,CONTINUOUS,25,0,0,0,1938,1267
+RESULT,CONTINUOUS,26,7,7,7,1938,1267
+RESULT,CONTINUOUS,27,4,4,4,1938,1267
+RESULT,CONTINUOUS,28,0,0,0,1938,1267
+RESULT,CONTINUOUS,29,1,1,1,1938,1267
+RESULT,CONTINUOUS,30,3,3,3,1938,1267
+RESULT,CONTINUOUS,31,1,1,1,1938,1267
+RESULT,CONTINUOUS,32,3,3,3,1938,1267
+RESULT,CONTINUOUS,33,4,4,4,1938,1267
+RESULT,CONTINUOUS,34,7,7,7,1938,1267
+RESULT,CONTINUOUS,35,2,2,2,1938,1267
+RESULT,CONTINUOUS,36,7,7,7,1938,1267
+RESULT,CONTINUOUS,37,1,1,1,1938,1267
+RESULT,CONTINUOUS,38,2,2,2,1938,1267
+RESULT,CONTINUOUS,39,1,1,1,1938,1267
+RESULT,CONTINUOUS,40,1,1,1,1938,1267
+RESULT,CONTINUOUS,41,7,7,7,1938,1267
+RESULT,CONTINUOUS,42,4,4,4,1938,1267
+RESULT,CONTINUOUS,43,2,2,2,1938,1267
+RESULT,CONTINUOUS,44,3,3,3,1938,1267
+RESULT,CONTINUOUS,45,5,5,5,1938,1267
+RESULT,CONTINUOUS,46,1,1,1,1938,1267
+RESULT,CONTINUOUS,47,2,2,2,1938,1267
+RESULT,CONTINUOUS,48,4,4,4,1938,1267
+RESULT,CONTINUOUS,49,4,4,4,1938,1267
+RESULT,CONTINUOUS,50,6,6,6,1938,1267
+RESULT,CONTINUOUS,51,3,3,3,1938,1267
+RESULT,CONTINUOUS,52,5,5,5,1938,1267
+RESULT,CONTINUOUS,53,5,5,5,1938,1267
+RESULT,CONTINUOUS,54,6,6,6,1938,1267
+RESULT,CONTINUOUS,55,0,0,0,1938,1267
+RESULT,CONTINUOUS,56,4,4,4,1938,1267
+RESULT,CONTINUOUS,57,1,1,1,1938,1267
+RESULT,CONTINUOUS,58,9,9,9,1938,1267
+RESULT,CONTINUOUS,59,5,5,5,1938,1267
+RESULT,CONTINUOUS,60,7,7,7,1938,1267
+RESULT,CONTINUOUS,61,8,8,8,1938,1267
+RESULT,CONTINUOUS,62,9,9,9,1938,1267
+RESULT,CONTINUOUS,63,3,3,3,1938,1267
+RESULT,CONTINUOUS,64,7,7,7,1938,1267
+RESULT,CONTINUOUS,65,4,4,4,1938,1267
+RESULT,CONTINUOUS,66,6,6,6,1938,1267
+RESULT,CONTINUOUS,67,4,4,4,1938,1267
+RESULT,CONTINUOUS,68,3,3,3,1938,1267
+RESULT,CONTINUOUS,69,0,0,0,1938,1267
+RESULT,CONTINUOUS,70,7,7,7,1938,1267
+RESULT,CONTINUOUS,71,0,0,0,1938,1267
+RESULT,CONTINUOUS,72,2,2,2,1938,1267
+RESULT,CONTINUOUS,73,9,9,9,1938,1267
+RESULT,CONTINUOUS,74,1,1,1,1938,1267
+RESULT,CONTINUOUS,75,7,7,7,1938,1267
+RESULT,CONTINUOUS,76,3,3,3,1938,1267
+RESULT,CONTINUOUS,77,2,2,2,1938,1267
+RESULT,CONTINUOUS,78,9,9,9,1938,1267
+RESULT,CONTINUOUS,79,7,7,7,1938,1267
+RESULT,CONTINUOUS,80,7,7,7,1938,1267
+RESULT,CONTINUOUS,81,6,6,6,1938,1267
+RESULT,CONTINUOUS,82,2,2,2,1938,1267
+RESULT,CONTINUOUS,83,7,7,7,1938,1267
+RESULT,CONTINUOUS,84,8,8,8,1938,1267
+RESULT,CONTINUOUS,85,4,4,4,1938,1267
+RESULT,CONTINUOUS,86,7,7,7,1938,1267
+RESULT,CONTINUOUS,87,3,3,3,1938,1267
+RESULT,CONTINUOUS,88,6,6,6,1938,1267
+RESULT,CONTINUOUS,89,1,1,1,1938,1267
+RESULT,CONTINUOUS,90,3,3,3,1938,1267
+RESULT,CONTINUOUS,91,6,6,6,1938,1267
+RESULT,CONTINUOUS,92,9,9,9,1938,1267
+RESULT,CONTINUOUS,93,3,3,3,1938,1267
+RESULT,CONTINUOUS,94,1,1,1,1938,1267
+RESULT,CONTINUOUS,95,4,4,4,1938,1267
+RESULT,CONTINUOUS,96,1,1,1,1938,1267
+RESULT,CONTINUOUS,97,7,7,7,1938,1267
+RESULT,CONTINUOUS,98,6,6,6,1938,1267
+RESULT,CONTINUOUS,99,9,9,9,1938,1267
+-------------------------------
+TEST MODE: CONTINUOUS
+Images processed: 100
+Input transfers: 39200
+Matching predictions: 100
+Mismatches: 0
+Prediction agreement: 100.00%
+RTL classification accuracy: 99.00%
+Average latency: 19.353 us
+Minimum latency: 16.640 us
+Maximum latency: 19.380 us
+Output throughput: 148809.52 FPS
+-------------------------------
+FULL MNIST VERIFICATION PASSED
+$finish called at time : 2349550 ns : File "C:/Users/Public/FINN_Test_20261217_095226/vivado_project/finn_generated/finn_mnist_tb.sv" Line 321
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:11 . Memory (MB): peak = 545.676 ; gain = 0.000
+xsim: Time (s): cpu = 00:00:00 ; elapsed = 00:00:12 . Memory (MB): peak = 545.676 ; gain = 15.977
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'finn_mnist_tb_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 20 ms
+launch_simulation: Time (s): cpu = 00:00:01 ; elapsed = 00:00:35 . Memory (MB): peak = 545.676 ; gain = 20.574
+# close_sim
+INFO: xsimkernel Simulation Memory Usage: 22376 KB (Peak: 22376 KB), Simulation CPU Usage: 10749 ms
+INFO: [Simtcl 6-16] Simulation closed
+# close_project
+# exit
+INFO: [Common 17-206] Exiting Vivado at Thu Dec 17 09:53:54 2026...

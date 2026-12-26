@@ -1,0 +1,332 @@
+
+`timescale 1ns/1ps
+
+module finn_mnist_tb;
+
+    localparam N = 100;
+    localparam WORDS = 392;
+
+    localparam DATA_DIR =
+        "@FINN_VERIFY_ROOT@/";
+
+    reg clk = 0;
+    always #5 clk = ~clk;
+
+    reg rst_n = 0;
+
+    reg [15:0] input_data = 0;
+    reg input_valid = 0;
+    wire input_ready;
+
+    wire [7:0] output_data;
+    wire output_valid;
+    reg output_ready = 1;
+
+    reg [15:0] images [0:N*WORDS-1];
+    reg [7:0] expected [0:N-1];
+    reg [7:0] labels [0:N-1];
+
+    integer first_in [0:N-1];
+    integer last_in [0:N-1];
+
+    integer cycle = 0;
+    integer sent = 0;
+    integer received = 0;
+    integer match_count = 0;
+    integer correct = 0;
+    integer mismatches = 0;
+    integer total_mismatches = 0;
+
+    integer first_output;
+    integer last_output;
+
+    integer latency;
+    integer sum_latency;
+    integer min_latency;
+    integer max_latency;
+
+    string phase;
+
+    finn_accelerator_top dut (
+        .ap_clk(clk),
+        .ap_rst_n(rst_n),
+
+        .s_axis_tdata(input_data),
+        .s_axis_tvalid(input_valid),
+        .s_axis_tready(input_ready),
+
+        .m_axis_tdata(output_data),
+        .m_axis_tvalid(output_valid),
+        .m_axis_tready(output_ready)
+    );
+
+    // Send input words using ready/valid handshakes
+    task automatic send_words(
+        input integer start_index,
+        input integer count
+    );
+
+        integer i;
+
+        begin
+            for (i = start_index;
+                 i < start_index + count;
+                 i = i + 1) begin
+
+                @(negedge clk);
+
+                input_data = images[i];
+                input_valid = 1;
+
+                @(posedge clk);
+
+                while (input_ready !== 1'b1)
+                    @(posedge clk);
+            end
+
+            @(negedge clk);
+            input_valid = 0;
+        end
+    endtask
+
+    // Monitor input and output transfers
+    always @(posedge clk) begin
+
+        if (!rst_n) begin
+
+            cycle = 0;
+            sent = 0;
+            received = 0;
+            match_count = 0;
+            correct = 0;
+            mismatches = 0;
+
+            first_output = 0;
+            last_output = 0;
+
+            sum_latency = 0;
+            min_latency = 2147483647;
+            max_latency = 0;
+
+        end else begin
+
+            cycle = cycle + 1;
+
+            if (input_valid && input_ready) begin
+
+                if (sent >= N*WORDS)
+                    $fatal(1, "Extra input transfer");
+
+                if (sent % WORDS == 0)
+                    first_in[sent / WORDS] = cycle;
+
+                if (sent % WORDS == WORDS-1)
+                    last_in[sent / WORDS] = cycle;
+
+                sent = sent + 1;
+            end
+
+            if (output_valid && output_ready) begin
+
+                if (received >= N)
+                    $fatal(1, "Extra prediction");
+
+                if (sent < (received+1)*WORDS)
+                    $fatal(1, "Premature prediction");
+
+                if ((^output_data === 1'bx) ||
+                    output_data > 9)
+                    $fatal(1, "Invalid prediction");
+
+                if (output_data === expected[received])
+                    match_count = match_count + 1;
+                else
+                    mismatches = mismatches + 1;
+
+                if (output_data === labels[received])
+                    correct = correct + 1;
+
+                latency = cycle - first_in[received];
+
+                sum_latency = sum_latency + latency;
+
+                if (latency < min_latency)
+                    min_latency = latency;
+
+                if (latency > max_latency)
+                    max_latency = latency;
+
+                if (received == 0)
+                    first_output = cycle;
+
+                last_output = cycle;
+
+                $display(
+                    "RESULT,%s,%0d,%0d,%0d,%0d,%0d,%0d",
+                    phase,
+                    received,
+                    labels[received],
+                    expected[received],
+                    output_data,
+                    latency,
+                    cycle-last_in[received]
+                );
+
+                received = received + 1;
+            end
+        end
+    end
+
+    // Run one complete verification experiment
+    task automatic run_test(
+        input bit continuous_mode
+    );
+
+        integer i;
+
+        begin
+
+            if (continuous_mode)
+                phase = "CONTINUOUS";
+            else
+                phase = "SEQUENTIAL";
+
+            @(negedge clk);
+
+            rst_n = 0;
+            input_valid = 0;
+
+            repeat (20) @(negedge clk);
+
+            rst_n = 1;
+
+            repeat (10) @(negedge clk);
+
+            $display("STARTING %s TEST", phase);
+
+            if (continuous_mode) begin
+
+                send_words(0, N*WORDS);
+
+            end else begin
+
+                for (i = 0; i < N; i = i + 1) begin
+
+                    send_words(i*WORDS, WORDS);
+
+                    wait (received == i+1);
+                end
+            end
+
+            wait (received == N);
+
+            repeat (100) @(negedge clk);
+
+            if (sent != N*WORDS || received != N)
+                $fatal(1, "Incorrect transfer count");
+
+            $display("-------------------------------");
+            $display("TEST MODE: %s", phase);
+            $display("Images processed: %0d", received);
+            $display("Input transfers: %0d", sent);
+            $display("Matching predictions: %0d", match_count);
+            $display("Mismatches: %0d", mismatches);
+
+            $display(
+                "Prediction agreement: %.2f%%",
+                100.0*match_count/N
+            );
+
+            $display(
+                "RTL classification accuracy: %.2f%%",
+                100.0*correct/N
+            );
+
+            $display(
+                "Average latency: %.3f us",
+                sum_latency*0.01/N
+            );
+
+            $display(
+                "Minimum latency: %.3f us",
+                min_latency*0.01
+            );
+
+            $display(
+                "Maximum latency: %.3f us",
+                max_latency*0.01
+            );
+
+            if (continuous_mode &&
+                last_output > first_output) begin
+
+                $display(
+                    "Output throughput: %.2f FPS",
+                    (N-1)*100000000.0 /
+                    (last_output-first_output)
+                );
+            end
+
+            total_mismatches =
+                total_mismatches + mismatches;
+
+            $display("-------------------------------");
+
+        end
+    endtask
+
+    initial begin
+
+        $readmemh(
+            {DATA_DIR, "mnist_input.hex"},
+            images
+        );
+
+        $readmemh(
+            {DATA_DIR, "expected_predictions.hex"},
+            expected
+        );
+
+        $readmemh(
+            {DATA_DIR, "true_labels.hex"},
+            labels
+        );
+
+        for (integer j=0; j<N*WORDS; j=j+1)
+            if (^images[j] === 1'bx)
+                $fatal(1, "Missing input data");
+
+        for (integer j=0; j<N; j=j+1)
+            if ((^expected[j] === 1'bx) ||
+                (^labels[j] === 1'bx))
+                $fatal(1, "Missing reference data");
+
+        $display(
+            "RESULT_HEADER,Mode,Image_ID,Label,Expected,RTL,Latency_cycles,Post_input_cycles"
+        );
+
+        run_test(0);
+
+        run_test(1);
+
+        if (total_mismatches == 0)
+            $display("FULL MNIST VERIFICATION PASSED");
+        else
+            $fatal(
+                1,
+                "VERIFICATION FAILED: %0d mismatches",
+                total_mismatches
+            );
+
+        $finish;
+    end
+
+    // Safety timeout: 20 ms of simulated time
+    initial begin
+        #20000000;
+        $fatal(1, "SIMULATION TIMEOUT");
+    end
+
+endmodule
+
+
