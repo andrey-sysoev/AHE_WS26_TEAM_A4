@@ -1,8 +1,10 @@
 # MNIST hls4ml Accelerator IP – AXI4-Lite Interface
 
-**IP file:** `hshl_ahe_mnist_axi_1_0.zip` (Vendor `hshl`, Library `ahe`, Name `mnist_axi`, Version 1.0)
+**IP file:** `hshl_ahe_mnist_axi_1_1.zip` (Vendor `hshl`, Library `ahe`, Name `mnist_axi`, Version 1.1)
+
+> **v1.1 (26 Dec 2026):** ReuseFactor 196 (was 56) → DSP 230 → 65; pixel scaling without divider; HLS target 8 ns. Register map and usage are **unchanged** – just replace the IP.
 **Generated with:** hls4ml 1.3.1 + Vitis HLS 2026.1, part `xc7a100tcsg324-1`, clock 100 MHz (10 ns)
-**Network:** 784 → 16 (ReLU) → 10, `ap_fixed<16,6>`, Resource strategy, ReuseFactor 56/80
+**Network:** 784 → 16 (ReLU) → 10, `ap_fixed<16,6>`, Resource strategy, ReuseFactor 196/160
 
 ## Ports
 | Port | Description |
@@ -47,12 +49,21 @@ Without the driver: write 196 words to `BASE + 0x400 + 4*i`, write `1` to `BASE 
 - C++ testbench (`tb_mnist_axi.cpp`) on the 100 reference images: **100 / 100** digits identical to hls4ml C simulation.
 - hls4ml vs Keras: 99 / 100 (image 73 differs due to 16-bit fixed point). Accuracy on the 100 images: Keras 95 %, hls4ml 96 %.
 
-## Synthesis estimates (Vitis HLS, 100 MHz)
+## Resources and timing
+
+### v1.1 (current) – Vivado out-of-context implementation of the IP alone
+| | Slice | LUT | FF | DSP | BRAM |
+|---|---|---|---|---|---|
+| Used | 6,474 | 12,436 | 21,433 | 65 | 22 |
+| Available | 15,850 | 63,400 | 126,800 | 240 | 270 |
+| Utilization | 41 % | 20 % | 17 % | 27 % | 8 % |
+
+Timing (IP alone, routed): **9.773 ns achieved → meets 100 MHz** (+0.23 ns slack). (HLS was asked for 8 ns as extra margin; post-synthesis 8.471 ns.)
+
+### v1.0 (previous) – HLS estimates only
 | | BRAM_18K | DSP | FF | LUT |
 |---|---|---|---|---|
 | Used | 103 | 230 | 33,462 | 34,655 |
-| Available | 270 | 240 | 126,800 | 63,400 |
-| Utilization | 38 % | **95 %** | 26 % | 54 % |
+| Utilization | 38 % | 95 % | 26 % | 54 % |
 
-Timing: target 10.00 ns, estimated 8.721 ns (meets 100 MHz).
-**Note:** DSP use is 95 %. MicroBlaze also needs a few DSPs; if Vivado runs out, the IP will be rebuilt with a larger ReuseFactor (fewer DSPs, slightly more latency).
+v1.0 failed timing in the full MicroBlaze design (WNS −0.387 ns).
