@@ -1,0 +1,454 @@
+MNIST FINN Benchmark
+Accelerator base: 0x00020000
+Timer frequency: 100 MHz
+Test images: 100
+Pixels per image: 784
+16-bit words per image: 392
+
+Image 0 | True: 7 | hls4ml Python: 7 | FINN: 7
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 1 | True: 2 | hls4ml Python: 2 | FINN: 2
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 2 | True: 1 | hls4ml Python: 1 | FINN: 1
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 3 | True: 0 | hls4ml Python: 0 | FINN: 0
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 4 | True: 4 | hls4ml Python: 4 | FINN: 4
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 5 | True: 1 | hls4ml Python: 1 | FINN: 1
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 6 | True: 4 | hls4ml Python: 4 | FINN: 4
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 7 | True: 9 | hls4ml Python: 9 | FINN: 9
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 8 | True: 5 | hls4ml Python: 6 | FINN: 6
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 9 | True: 9 | hls4ml Python: 9 | FINN: 9
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 10 | True: 0 | hls4ml Python: 0 | FINN: 0
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 11 | True: 6 | hls4ml Python: 6 | FINN: 6
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 12 | True: 9 | hls4ml Python: 9 | FINN: 9
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 13 | True: 0 | hls4ml Python: 0 | FINN: 0
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 14 | True: 1 | hls4ml Python: 1 | FINN: 1
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 15 | True: 5 | hls4ml Python: 5 | FINN: 5
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 16 | True: 9 | hls4ml Python: 9 | FINN: 9
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 17 | True: 7 | hls4ml Python: 7 | FINN: 7
+Transfer: 74183 cycles | 741.83 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 24 | True: 4 | hls4ml Python: 4 | FINN: 4
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 25 | True: 0 | hls4ml Python: 0 | FINN: 0
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 26 | True: 7 | hls4ml Python: 7 | FINN: 7
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 27 | True: 4 | hls4ml Python: 4 | FINN: 4
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 28 | True: 0 | hls4ml Python: 0 | FINN: 0
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 29 | True: 1 | hls4ml Python: 1 | FINN: 1
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 30 | True: 3 | hls4ml Python: 3 | FINN: 3
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 31 | True: 1 | hls4ml Python: 1 | FINN: 1
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 32 | True: 3 | hls4ml Python: 3 | FINN: 3
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 33 | True: 4 | hls4ml Python: 0 | FINN: 4
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 34 | True: 7 | hls4ml Python: 7 | FINN: 7
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 35 | True: 2 | hls4ml Python: 2 | FINN: 2
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 36 | True: 7 | hls4ml Python: 7 | FINN: 7
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 37 | True: 1 | hls4ml Python: 1 | FINN: 1
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 38 | True: 2 | hls4ml Python: 2 | FINN: 2
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 39 | True: 1 | hls4ml Python: 1 | FINN: 1
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 40 | True: 1 | hls4ml Python: 1 | FINN: 1
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 41 | True: 7 | hls4ml Python: 7 | FINN: 7
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 42 | True: 4 | hls4ml Python: 4 | FINN: 4
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 43 | True: 2 | hls4ml Python: 2 | FINN: 2
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 44 | True: 3 | hls4ml Python: 3 | FINN: 3
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 45 | True: 5 | hls4ml Python: 5 | FINN: 5
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 46 | True: 1 | hls4ml Python: 1 | FINN: 1
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 47 | True: 2 | hls4ml Python: 2 | FINN: 2
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 48 | True: 4 | hls4ml Python: 4 | FINN: 4
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 49 | True: 4 | hls4ml Python: 4 | FINN: 4
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 50 | True: 6 | hls4ml Python: 6 | FINN: 6
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 51 | True: 3 | hls4ml Python: 3 | FINN: 3
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 52 | True: 5 | hls4ml Python: 5 | FINN: 5
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 53 | True: 5 | hls4ml Python: 5 | FINN: 5
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 54 | True: 6 | hls4ml Python: 6 | FINN: 6
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 55 | True: 0 | hls4ml Python: 0 | FINN: 0
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 56 | True: 4 | hls4ml Python: 4 | FINN: 4
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 57 | True: 1 | hls4ml Python: 1 | FINN: 1
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 58 | True: 9 | hls4ml Python: 9 | FINN: 9
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 59 | True: 5 | hls4ml Python: 5 | FINN: 5
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 60 | True: 7 | hls4ml Python: 7 | FINN: 7
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 61 | True: 8 | hls4ml Python: 8 | FINN: 8
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 62 | True: 9 | hls4ml Python: 9 | FINN: 9
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 63 | True: 3 | hls4ml Python: 3 | FINN: 3
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 64 | True: 7 | hls4ml Python: 7 | FINN: 7
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 65 | True: 4 | hls4ml Python: 4 | FINN: 4
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 66 | True: 6 | hls4ml Python: 2 | FINN: 6
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 67 | True: 4 | hls4ml Python: 4 | FINN: 4
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 68 | True: 3 | hls4ml Python: 3 | FINN: 3
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 69 | True: 0 | hls4ml Python: 0 | FINN: 0
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 70 | True: 7 | hls4ml Python: 7 | FINN: 7
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 71 | True: 0 | hls4ml Python: 0 | FINN: 0
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 72 | True: 2 | hls4ml Python: 2 | FINN: 2
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 73 | True: 9 | hls4ml Python: 7 | FINN: 9
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 74 | True: 1 | hls4ml Python: 1 | FINN: 1
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 75 | True: 7 | hls4ml Python: 7 | FINN: 7
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 76 | True: 3 | hls4ml Python: 3 | FINN: 3
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 77 | True: 2 | hls4ml Python: 2 | FINN: 2
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 78 | True: 9 | hls4ml Python: 9 | FINN: 9
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 79 | True: 7 | hls4ml Python: 7 | FINN: 7
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 80 | True: 7 | hls4ml Python: 7 | FINN: 7
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 81 | True: 6 | hls4ml Python: 6 | FINN: 6
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 82 | True: 2 | hls4ml Python: 2 | FINN: 2
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 83 | True: 7 | hls4ml Python: 7 | FINN: 7
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 84 | True: 8 | hls4ml Python: 8 | FINN: 8
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 85 | True: 4 | hls4ml Python: 4 | FINN: 4
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 86 | True: 7 | hls4ml Python: 7 | FINN: 7
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 87 | True: 3 | hls4ml Python: 3 | FINN: 3
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 88 | True: 6 | hls4ml Python: 6 | FINN: 6
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 89 | True: 1 | hls4ml Python: 1 | FINN: 1
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 90 | True: 3 | hls4ml Python: 3 | FINN: 3
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 91 | True: 6 | hls4ml Python: 6 | FINN: 6
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 92 | True: 9 | hls4ml Python: 4 | FINN: 9
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 93 | True: 3 | hls4ml Python: 3 | FINN: 3
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+
+Image 94 | True: 1 | hls4ml Python: 1 | FINN: 1
+Transfer: 74183 cycles | 741.83 us
+Post-transfer: 1291 cycles | 12.91 us
+End-to-end: 75550 cycles | 755.50 us
+Average post-transfer: 1291 cycles | 12.91 us
+Average end-to-end: 75550 cycles | 755.50 us
+
+Benchmark completed.
