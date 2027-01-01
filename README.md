@@ -133,6 +133,7 @@ seven-segment display.
 
 | Directory | Description |
 |---|---|
+| [Demo](Demo/) | Interactive handwritten digit recognition |
 | [Documentation](Project/Documentation/) | Project documentation |
 | [Python](Project/Python/) | Model training and evaluation |
 | [Quantization](Project/Quantization/) | Model quantization |
