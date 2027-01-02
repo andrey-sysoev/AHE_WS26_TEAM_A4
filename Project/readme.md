@@ -1,4 +1,4 @@
-# AI-Based Handwritten Digit Recognition on FPGA
+#Handwritten Digit Recognition on FPGA
 
 Advanced Hardware Engineering — Team A4
 
